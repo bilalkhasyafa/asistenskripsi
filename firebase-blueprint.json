@@ -1,0 +1,421 @@
+{
+  "entities": {
+    "LicenseRecord": {
+      "title": "LicenseRecord",
+      "description": "Official Asisten Skripsi software license record stored in Firestore and managed via the Firebase Private Terminal.",
+      "type": "object",
+      "properties": {
+        "licenseKey": {
+          "type": "string",
+          "description": "HMAC-backed formatted license key identifier.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Buyer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "ownerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Registered buyer email address.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "ownerPhone": {
+          "type": "string",
+          "description": "Optional WhatsApp phone number of the buyer.",
+          "maxLength": 32
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["trial", "reguler", "vip", "personal", "duo", "campus"],
+          "description": "SaaS & device license tier."
+        },
+        "maxDevices": {
+          "type": "integer",
+          "description": "Maximum allowed activated devices (1 to 10)."
+        },
+        "maxProjects": {
+          "type": "integer",
+          "description": "Maximum allowed thesis titles/projects under this license (1 to 50)."
+        },
+        "allowExport": {
+          "type": "boolean",
+          "description": "Whether exporting (.docx, PDF print, backup download) is permitted (false for trial)."
+        },
+        "boundDeviceIds": {
+          "type": "array",
+          "description": "Bounded list of activated device HWID strings (maximum 10)."
+        },
+        "revoked": {
+          "type": "boolean",
+          "description": "Whether the license has been revoked by the owner."
+        },
+        "revokedReason": {
+          "type": "string",
+          "description": "Optional reason when revoked is true.",
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional administrative notes.",
+          "maxLength": 500
+        },
+        "provider": {
+          "type": "string",
+          "enum": ["manual", "mayar", "lynk", "scalev"],
+          "description": "Issuance source channel."
+        },
+        "externalOrderId": {
+          "type": "string",
+          "description": "Optional payment gateway order ID.",
+          "maxLength": 128
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "ISO-8601 expiration timestamp or empty string for lifetime licenses.",
+          "maxLength": 64
+        },
+        "adminUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the administrator who issued the license.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the license was issued."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the license was last modified."
+        }
+      },
+      "required": [
+        "licenseKey",
+        "ownerName",
+        "ownerEmail",
+        "tier",
+        "maxDevices",
+        "boundDeviceIds",
+        "revoked",
+        "provider",
+        "adminUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TerminalLog": {
+      "title": "TerminalLog",
+      "description": "Immutable audit log entry created whenever an authorized admin executes a command in the Firebase Private Terminal.",
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Executed CLI command string.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "action": {
+          "type": "string",
+          "enum": ["generate", "revoke", "unrevoke", "reset-devices", "sync", "list"],
+          "description": "Normalized action category."
+        },
+        "targetKey": {
+          "type": "string",
+          "description": "Related license key if applicable.",
+          "maxLength": 64
+        },
+        "summary": {
+          "type": "string",
+          "description": "Human-readable execution result summary.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "adminUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the admin executing the command.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email of the admin executing the command.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the audit log entry."
+        }
+      },
+      "required": [
+        "command",
+        "action",
+        "summary",
+        "adminUid",
+        "adminEmail",
+        "createdAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Gmail user profile and single-active-session coordination state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Gmail address.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "activeSessionId": {
+          "type": "string",
+          "description": "Nonce of the currently active browser session (newer login replaces older sessions).",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastDeviceLabel": {
+          "type": "string",
+          "description": "Human-readable label of the most recent browser/OS.",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session or profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "activeSessionId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ThesisProject": {
+      "title": "ThesisProject",
+      "description": "Cloud-synced Indonesian academic thesis manuscript belonging to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Project document identifier.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the thesis owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Thesis title.",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "studentName": { "type": "string", "maxLength": 160 },
+        "studentId": { "type": "string", "maxLength": 64 },
+        "university": { "type": "string", "maxLength": 200 },
+        "faculty": { "type": "string", "maxLength": 200 },
+        "department": { "type": "string", "maxLength": 200 },
+        "degree": { "type": "string", "maxLength": 64 },
+        "methodology": { "type": "string", "maxLength": 160 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "advisor1": { "type": "string", "maxLength": 160 },
+        "advisor2": { "type": "string", "maxLength": 160 },
+        "targetGraduationDate": { "type": "string", "maxLength": 64 },
+        "citationStyle": { "type": "string", "maxLength": 64 },
+        "chapters": { "type": "object" },
+        "references": { "type": "array" },
+        "abstractId": { "type": "string", "maxLength": 10000 },
+        "abstractEn": { "type": "string", "maxLength": 10000 },
+        "keywordsId": { "type": "array" },
+        "keywordsEn": { "type": "array" },
+        "lastActiveChapterId": { "type": "string", "maxLength": 32 },
+        "clientUpdatedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "title",
+        "studentName",
+        "studentId",
+        "university",
+        "faculty",
+        "department",
+        "degree",
+        "methodology",
+        "academicYear",
+        "citationStyle",
+        "chapters",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Landing page package order submitted by a prospective buyer and managed by the Admin.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Unique customer order identifier.",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Prospective customer full name.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Active Gmail address for license activation.",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Active WhatsApp number for order confirmation and delivery.",
+          "minLength": 8,
+          "maxLength": 32
+        },
+        "faculty": {
+          "type": "string",
+          "description": "Optional legacy academic faculty or study program.",
+          "maxLength": 120
+        },
+        "planTier": {
+          "type": "string",
+          "enum": ["reguler", "vip"],
+          "description": "Selected paid SaaS package tier."
+        },
+        "planName": {
+          "type": "string",
+          "description": "Display name of the selected package.",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Package price in IDR (99000 or 199000)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes or draft thesis topic.",
+          "maxLength": 500
+        },
+        "buyerUid": {
+          "type": "string",
+          "description": "Optional Firebase Auth UID if the buyer submitted while signed in.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "license_issued", "cancelled"],
+          "description": "Order fulfillment status."
+        },
+        "issuedLicenseKey": {
+          "type": "string",
+          "description": "Generated license key once fulfilled by Admin.",
+          "maxLength": 64,
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["landing_page"],
+          "description": "Originating order form channel."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was placed."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was last updated."
+        }
+      },
+      "required": [
+        "orderId",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "planTier",
+        "planName",
+        "amount",
+        "status",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/licenses/{licenseId}": {
+      "schema": { "$ref": "#/entities/LicenseRecord" },
+      "description": "Authoritative cloud license registry managed by the verified owner via the Firebase Private Terminal."
+    },
+    "/terminalLogs/{logId}": {
+      "schema": { "$ref": "#/entities/TerminalLog" },
+      "description": "Append-only administrative command audit log for the Firebase Private Terminal."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user session & identity document enforcing single-active-session coordination."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ThesisProject" },
+      "description": "Cloud-synced thesis manuscripts owned by the user."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CustomerOrder" },
+      "description": "Landing page customer orders awaiting payment verification and license issuance by Admin."
+    }
+  }
+}

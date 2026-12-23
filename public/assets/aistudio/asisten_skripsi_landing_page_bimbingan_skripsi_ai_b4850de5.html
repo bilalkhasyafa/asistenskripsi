@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F172A">
+    <title>Asisten Skripsi — Bimbingan Skripsi AI 24/7 untuk Mahasiswa Tingkat Akhir</title>
+    <meta name="description" content="Selesaikan Bab 1 sampai Bab 5 lebih cepat dengan Asisten Skripsi. Panduan terstruktur sesuai jurusan, referensi jurnal valid anti-halusinasi, dan parafrase akademik 24/7.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070B14',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                        },
+                        indigoDeep: {
+                            900: '#312E81',
+                            800: '#3730A3',
+                            700: '#4338CA',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(15, 23, 42, 0.08)',
+                        'gold': '0 10px 25px -5px rgba(217, 119, 6, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Animasi halus untuk elemen scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasi tab konten */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        /* Sembunyikan scrollbar horizontal pada pill selector mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Safe area padding untuk perangkat iOS/Android modern */
+        .safe-pb {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-navy-900 font-sans antialiased selection:bg-indigo-600/20 selection:text-navy-900 overflow-x-hidden w-full">
+
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header id="navbar" class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo Asisten Skripsi -->
+                <a href="#" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="relative w-10 h-10 rounded-xl bg-indigoDeep-900 flex items-center justify-center shadow-sm group-hover:bg-indigoDeep-800 transition-colors">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 rounded-full flex items-center justify-center ring-2 ring-white">
+                            <svg class="w-2.5 h-2.5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-base sm:text-lg font-extrabold tracking-tight text-navy-900 leading-none">Asisten Skripsi</span>
+                        <span class="text-[10px] sm:text-[11px] font-bold text-indigoDeep-700 tracking-wide uppercase mt-0.5">Bimbingan AI 24/7</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#masalah" class="text-sm font-semibold text-slate-600 hover:text-indigoDeep-900 transition-colors">Masalah</a>
+                    <a href="#solusi" class="text-sm font-semibold text-slate-600 hover:text-indigoDeep-900 transition-colors">Solusi</a>
+                    <a href="#fitur" class="text-sm font-semibold text-slate-600 hover:text-indigoDeep-900 transition-colors">Fitur</a>
+                    <a href="#harga" class="text-sm font-semibold text-slate-600 hover:text-indigoDeep-900 transition-colors">Harga</a>
+                    <a href="#faq" class="text-sm font-semibold text-slate-600 hover:text-indigoDeep-900 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Desktop Actions: Full Screen Toggle + CTA -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <button onclick="toggleFullScreen()" id="fs-btn-desktop" title="Mode Layar Penuh" aria-label="Mode Layar Penuh" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 hover:text-indigoDeep-900 transition-all active:scale-95 flex items-center gap-1.5 text-xs font-bold">
+                        <i data-lucide="maximize" class="w-4 h-4 fs-icon-enter"></i>
+                        <i data-lucide="minimize" class="w-4 h-4 fs-icon-exit hidden"></i>
+                        <span class="hidden lg:inline fs-label">Full Screen</span>
+                    </button>
+                    <button onclick="openModal('Coba Dulu (Gratis)')" class="px-5 py-2.5 rounded-xl bg-indigoDeep-900 hover:bg-indigoDeep-800 text-white text-sm font-bold shadow-sm hover:shadow-md transition-all active:scale-95 flex items-center gap-2">
+                        <span>Mulai Gratis</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-gold-400"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Controls: Full Screen + Hamburger -->
+                <div class="flex md:hidden items-center gap-1.5">
+                    <button onclick="toggleFullScreen()" id="fs-btn-mobile" title="Mode Layar Penuh" aria-label="Mode Layar Penuh" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 active:scale-95 transition-all">
+                        <i data-lucide="maximize" class="w-5 h-5 fs-icon-enter"></i>
+                        <i data-lucide="minimize" class="w-5 h-5 fs-icon-exit hidden"></i>
+                    </button>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="p-2.5 rounded-xl bg-navy-900 text-white active:scale-95 transition-all">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== FULL-SCREEN MOBILE DRAWER MENU ==================== -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-xl text-white flex flex-col justify-between p-6 transition-all duration-300 opacity-0 pointer-events-none translate-x-full md:hidden">
+        <!-- Header Drawer -->
+        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-indigoDeep-800 flex items-center justify-center font-extrabold text-gold-400 text-sm">AS</div>
+                <span class="text-lg font-extrabold tracking-tight">Asisten Skripsi</span>
+            </div>
+            <button id="close-drawer-btn" aria-label="Tutup Menu" class="p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white active:scale-95">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Links Drawer -->
+        <nav class="flex flex-col gap-2 my-auto py-6">
+            <a href="#masalah" class="drawer-link text-xl font-bold py-3.5 px-4 rounded-2xl hover:bg-slate-800/80 transition-colors flex items-center justify-between">
+                <span>Masalah Skripsi</span>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500"></i>
+            </a>
+            <a href="#solusi" class="drawer-link text-xl font-bold py-3.5 px-4 rounded-2xl hover:bg-slate-800/80 transition-colors flex items-center justify-between">
+                <span>Solusi Before &amp; After</span>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500"></i>
+            </a>
+            <a href="#fitur" class="drawer-link text-xl font-bold py-3.5 px-4 rounded-2xl hover:bg-slate-800/80 transition-colors flex items-center justify-between">
+                <span>Fitur Unggulan</span>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500"></i>
+            </a>
+            <a href="#harga" class="drawer-link text-xl font-bold py-3.5 px-4 rounded-2xl hover:bg-slate-800/80 transition-colors flex items-center justify-between">
+                <span>Paket Harga</span>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500"></i>
+            </a>
+            <a href="#faq" class="drawer-link text-xl font-bold py-3.5 px-4 rounded-2xl hover:bg-slate-800/80 transition-colors flex items-center justify-between">
+                <span>FAQ</span>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-500"></i>
+            </a>
+        </nav>
+
+        <!-- Footer Drawer CTA -->
+        <div class="space-y-3 border-t border-slate-800 pt-5 safe-pb">
+            <button onclick="closeDrawer(); openModal('Coba Dulu (Gratis)');" class="w-full py-4 px-5 rounded-2xl bg-gold-600 hover:bg-gold-500 text-white font-bold text-base shadow-gold transition-all active:scale-95">
+                Mulai Bimbingan Gratis Sekarang
+            </button>
+            <p class="text-center text-xs text-slate-400">Tanpa kartu kredit &bull; Langsung pakai di HP</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- ==================== 2. HERO SECTION (FULL SCREEN min-h-[100dvh]) ==================== -->
+        <section id="hero-section" class="relative min-h-[100dvh] flex items-center pt-8 pb-16 lg:py-16 overflow-hidden bg-gradient-to-b from-white via-slate-50 to-indigo-50/40">
+            <!-- Dekorasi Background -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-indigoDeep-900/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+            <div class="absolute bottom-10 right-0 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+
+                    <!-- Kolom Kiri: Copywriting -->
+                    <div class="lg:col-span-6 text-center lg:text-left">
+                        <!-- Eyebrow Badge -->
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] sm:text-xs font-bold mb-5 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                            <span>Khusus Mahasiswa Tingkat Akhir yang Ingin Cepat ACC &amp; Lulus Tepat Waktu</span>
+                        </div>
+
+                        <!-- Headline H1 -->
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight leading-[1.15] mb-5">
+                            Stuck Ngerjain Skripsi? Selesaikan Bab 1 sampai Bab 5 Lebih Cepat dengan <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigoDeep-900 via-indigo-600 to-emerald-600">Asisten Bimbingan AI 24/7.</span>
+                        </h1>
+
+                        <!-- Sub-headline -->
+                        <p class="text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed mb-7 max-w-2xl mx-auto lg:mx-0">
+                            Bukan joki, bukan AI yang ngarang referensi. Dapatkan panduan terstruktur sesuai jurusanmu, pencarian jurnal valid, dan bantuan parafrase otomatis—biar revisi dari Dosbing makin sedikit.
+                        </p>
+
+                        <!-- Tombol CTA Utama -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                            <button onclick="openModal('Coba Dulu (Gratis)')" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-gold-600 hover:bg-gold-500 text-white font-bold text-sm sm:text-base shadow-gold hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                                <span>Mulai Bimbingan Gratis Sekarang</span>
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </button>
+                            <a href="#demo-interaktif" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-white hover:bg-slate-100 text-navy-900 font-bold text-sm sm:text-base border border-slate-200 shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="play-circle" class="w-5 h-5 text-indigoDeep-700"></i>
+                                <span>Coba Demo Interaktif</span>
+                            </a>
+                        </div>
+
+                        <!-- Sub-teks Kepercayaan -->
+                        <p class="mt-4 text-xs sm:text-sm font-medium text-slate-500 flex items-center justify-center lg:justify-start gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                            <span>Tanpa kartu kredit &bull; Langsung pakai di HP atau Laptop</span>
+                        </p>
+                    </div>
+
+                    <!-- Kolom Kanan: Mockup Aplikasi Interaktif "Asisten Skripsi" -->
+                    <div id="demo-interaktif" class="lg:col-span-6 scroll-mt-24 w-full min-w-0">
+                        <div class="relative rounded-2xl bg-navy-900 p-2 sm:p-3 shadow-2xl border border-slate-800 w-full">
+                            <!-- Window Top Bar -->
+                            <div class="flex items-center justify-between px-2.5 py-2 border-b border-slate-800/80 mb-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <div class="text-[10px] sm:text-[11px] font-semibold text-slate-300 bg-navy-950 px-3 py-1 rounded-full border border-slate-800 truncate max-w-[200px] sm:max-w-none">
+                                    app.asistenskripsi.id &bull; Demo Live
+                                </div>
+                                <div class="w-8"></div>
+                            </div>
+
+                            <!-- 3 Tab Navigasi Mockup -->
+                            <div class="grid grid-cols-3 gap-1 bg-navy-950 p-1 rounded-xl mb-2.5">
+                                <button onclick="switchDemoTab('outline')" id="tab-btn-outline" class="demo-tab-btn py-2.5 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-bold transition-all bg-indigoDeep-800 text-white shadow-sm flex items-center justify-center gap-1.5">
+                                    <i data-lucide="list-tree" class="w-3.5 h-3.5 text-gold-400 hidden sm:inline shrink-0"></i>
+                                    <span class="truncate">Outline Bab 1–5</span>
+                                </button>
+                                <button onclick="switchDemoTab('jurnal')" id="tab-btn-jurnal" class="demo-tab-btn py-2.5 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                                    <i data-lucide="book-check" class="w-3.5 h-3.5 hidden sm:inline shrink-0"></i>
+                                    <span class="truncate">Cek Jurnal</span>
+                                </button>
+                                <button onclick="switchDemoTab('parafrase')" id="tab-btn-parafrase" class="demo-tab-btn py-2.5 px-1.5 sm:px-3 rounded-lg text-[11px] sm:text-xs font-semibold text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5">
+                                    <i data-lucide="wand-2" class="w-3.5 h-3.5 hidden sm:inline shrink-0"></i>
+                                    <span class="truncate">Parafrase AI</span>
+                                </button>
+                            </div>
+
+                            <!-- Area Konten Mockup -->
+                            <div class="bg-white rounded-xl p-3.5 sm:p-5 min-h-[340px] text-left">
+
+                                <!-- TAB 1: OUTLINE BAB 1-5 OTOMATIS (5 FAKULTAS) -->
+                                <div id="demo-content-outline" class="demo-tab-content animate-fade-in">
+                                    <div class="pb-3 mb-3 border-b border-slate-100">
+                                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Pilih Fakultas / Jurusanmu:</p>
+                                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                                            <button onclick="setMajor('teknik')" id="major-teknik" class="major-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigoDeep-900 text-white transition-all">Teknik &amp; TI</button>
+                                            <button onclick="setMajor('ekonomi')" id="major-ekonomi" class="major-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Ekonomi &amp; Bisnis</button>
+                                            <button onclick="setMajor('hukum')" id="major-hukum" class="major-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Hukum</button>
+                                            <button onclick="setMajor('kesehatan')" id="major-kesehatan" class="major-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Kesehatan</button>
+                                            <button onclick="setMajor('pendidikan')" id="major-pendidikan" class="major-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Pendidikan</button>
+                                        </div>
+                                    </div>
+                                    <div id="major-outline-box" class="space-y-2">
+                                        <!-- Diisi dinamis oleh JS -->
+                                    </div>
+                                </div>
+
+                                <!-- TAB 2: CEK REFERENSI JURNAL VALID (ANTI-HALUSINASI) -->
+                                <div id="demo-content-jurnal" class="demo-tab-content hidden animate-fade-in space-y-3">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-xs font-bold text-slate-500">Referensi Jurnal Valid (Format APA 7th)</span>
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                            <i data-lucide="shield-check" class="w-3 h-3"></i> Anti-Halusinasi
+                                        </span>
+                                    </div>
+
+                                    <!-- Jurnal Card 1 -->
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <div class="flex items-start justify-between gap-2 mb-1">
+                                            <h4 class="text-xs sm:text-sm font-bold text-navy-900 leading-snug">Pengaruh Literasi Digital terhadap Kesiapan Kerja Mahasiswa Tingkat Akhir di Indonesia</h4>
+                                            <span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">DOI Valid</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-500 mb-2">Pratama, R., &amp; Wijaya, A. (2024). <em>Jurnal Pendidikan Tinggi Indonesia</em>, 12(2), 114–128.</p>
+                                        <div class="flex items-center justify-between text-[11px]">
+                                            <span class="text-indigoDeep-700 font-semibold truncate mr-2">DOI: 10.21009/jpti.122.04</span>
+                                            <span class="text-emerald-700 font-bold shrink-0">Relevansi 96%</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Jurnal Card 2 -->
+                                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                                        <div class="flex items-start justify-between gap-2 mb-1">
+                                            <h4 class="text-xs sm:text-sm font-bold text-navy-900 leading-snug">AI-Assisted Academic Writing: Maintaining Integrity and Critical Thinking</h4>
+                                            <span class="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">DOI Valid</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-500 mb-2">Suryani, D. (2025). <em>Journal of Educational Technology</em>, 19(1), 45–59.</p>
+                                        <div class="flex items-center justify-between text-[11px]">
+                                            <span class="text-indigoDeep-700 font-semibold truncate mr-2">DOI: 10.1016/j.jedtech.2025.01</span>
+                                            <span class="text-emerald-700 font-bold shrink-0">Relevansi 94%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- TAB 3: PARAFRASE AKADEMIK -->
+                                <div id="demo-content-parafrase" class="demo-tab-content hidden animate-fade-in space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slate-500">Parafrase Akademik Anti-Plagiasi</span>
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigoDeep-800 border border-indigo-200">
+                                            <i data-lucide="sparkles" class="w-3 h-3"></i> Bahasa Ilmiah
+                                        </span>
+                                    </div>
+
+                                    <!-- Teks Asli -->
+                                    <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200/70">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Teks Asli (Terdeteksi Mirip 68%)</span>
+                                        </div>
+                                        <p class="text-xs text-slate-700 leading-relaxed">
+                                            "Media sosial sangat mempengaruhi keputusan pembelian generasi Z karena mereka sering melihat review dari influencer sebelum membeli barang secara online."
+                                        </p>
+                                    </div>
+
+                                    <!-- Hasil Parafrase Ilmiah -->
+                                    <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">Hasil Asisten Skripsi (Kemiripan &lt; 8%)</span>
+                                            <span class="text-[10px] font-bold text-emerald-700">Natural &amp; Akademis</span>
+                                        </div>
+                                        <p class="text-xs text-navy-900 font-medium leading-relaxed">
+                                            "Perilaku konsumsi digital pada kelompok Generasi Z menunjukkan korelasi kuat terhadap paparan ulasan pemengaruh (<em>influencer</em>) di platform media sosial sebagai bahan pertimbangan utama sebelum bertransaksi."
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. TRUST BAR ==================== -->
+        <section class="bg-navy-900 text-white py-10 border-y border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center divide-y sm:divide-y-0 sm:divide-x divide-slate-800">
+                    <div class="reveal pt-2 sm:pt-0">
+                        <p class="text-3xl sm:text-4xl font-extrabold text-gold-400">5.000+</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Mahasiswa Terbantu</p>
+                    </div>
+                    <div class="reveal pt-5 sm:pt-0">
+                        <p class="text-3xl sm:text-4xl font-extrabold text-emerald-400">94%</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Lebih Cepat ACC Judul &amp; Proposal</p>
+                    </div>
+                    <div class="reveal pt-5 sm:pt-0">
+                        <p class="text-3xl sm:text-4xl font-extrabold text-white">4.9/5</p>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300 mt-1">Rating Kepuasan Mahasiswa</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. PROBLEM & AGITATE (PAS) ==================== -->
+        <section id="masalah" class="py-16 sm:py-24 bg-white scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-rose-600 bg-rose-50 px-3 py-1 rounded-full">Realita Pejuang Skripsi</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-4 leading-tight">
+                        Pernah Ngerasa Begini Saat Buka File Skripsi?
+                    </h2>
+                </div>
+
+                <!-- 4 Kartu Masalah -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-rose-300 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                            <i data-lucide="file-question" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Blank di Depan Layar Kosong</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Sudah duduk 3 jam depan laptop, yang ketulis baru judul, daftar isi, dan kursor yang kedip-kedip doang.</p>
+                    </div>
+
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-rose-300 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                            <i data-lucide="search-x" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Bingung Cari Jurnal Relevan</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Capek <em>scrolling</em> Google Scholar berjam-jam, pas dibaca ternyata gak nyambung sama variabel penelitianmu.</p>
+                    </div>
+
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-rose-300 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Takut Salah Format &amp; Metodologi</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Bingung bedain struktur Bab 3 untuk jurusan Teknik, Ekonomi, Hukum, Kesehatan, atau Pendidikan.</p>
+                    </div>
+
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-rose-300 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Dosbing Susah Ditemui</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Mau nanya hal sepele aja harus nunggu antrean bimbingan berminggu-minggu, ujung-ujungnya revisi lagi.</p>
+                    </div>
+                </div>
+
+                <!-- Kotak Agitate -->
+                <div class="reveal max-w-4xl mx-auto rounded-2xl bg-gradient-to-r from-navy-900 to-indigoDeep-900 p-6 sm:p-8 border-l-4 border-gold-500 shadow-xl text-white flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div class="w-12 h-12 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-1">Dampak Kalau Terus Ditunda</p>
+                        <p class="text-sm sm:text-lg font-semibold leading-relaxed text-slate-100">
+                            "Kalau terus dibiarkan, bukan cuma tenaga yang habis—tapi <span class="text-gold-400 underline decoration-gold-500/60 underline-offset-4">UKT nambah satu semester lagi</span>, teman seangkatan sudah foto pakai toga, sementara kamu masih berkutat di Bab 1."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. SOLUTION & TRANSFORMATION (BAB - BEFORE VS AFTER) ==================== -->
+        <section id="solusi" class="py-16 sm:py-24 bg-slate-50 scroll-mt-16 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigoDeep-800 bg-indigo-100/80 px-3 py-1 rounded-full">Solusi Cerdas Akademik</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-4 leading-tight">
+                        Kenalkan Asisten Skripsi: Partner Bimbingan Skripsi AI yang Paham Standar Akademik.
+                    </h2>
+                </div>
+
+                <!-- Perbandingan Before vs After (Stack di HP, 2 Kolom di Desktop) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+                    <!-- BEFORE -->
+                    <div class="reveal rounded-2xl bg-white p-6 sm:p-8 border border-slate-200 shadow-sm">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold uppercase tracking-wider mb-6">
+                            <i data-lucide="x-circle" class="w-4 h-4"></i>
+                            <span>Sebelum Pakai (Before)</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-600">Bingung mulai dari mana dan sering kena <strong>writer's block</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-600">Takut kena tegur Dosbing karena AI biasa bikin <strong>sitasi palsu</strong>.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-600">Stres mikirin skor <strong>plagiasi / Turnitin</strong> yang tinggi.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-600">Nunggu jadwal bimbingan lama untuk sekadar diskusi ide.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- AFTER -->
+                    <div class="reveal rounded-2xl bg-gradient-to-br from-navy-900 to-indigoDeep-900 p-6 sm:p-8 border-2 border-emerald-500/70 shadow-xl text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-emerald-500/15 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-6">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Setelah Pakai Asisten Skripsi (After)</span>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-100"><strong>Kerangka Bab 1–5 tersusun otomatis</strong> sesuai bidang jurusanmu.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-100"><strong>Anti-Halusinasi:</strong> Referensi terverifikasi dari jurnal asli &amp; rapi.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-100"><strong>Parafrase akademik natural</strong> yang menjaga makna tetap ilmiah.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                                <span class="text-sm sm:text-base text-slate-100"><strong>Diskusi &amp; feedback 24/7</strong> langsung dari HP atau Laptop.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. CORE BENEFITS ==================== -->
+        <section id="fitur" class="py-16 sm:py-24 bg-white scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-50 px-3 py-1 rounded-full">Manfaat Utama</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-4">
+                        Dirancang Khusus Biar Skripsimu Cepat ACC
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">Setiap fitur di Asisten Skripsi dibuat mengikuti alur penyusunan karya ilmiah di kampus Indonesia.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="reveal group p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-indigoDeep-700/30 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigoDeep-900 text-gold-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <i data-lucide="layout-list" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Kerangka Otomatis Sesuai Fakultasmu</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Masukkan topik &amp; jurusanmu, sistem langsung menyusun alur Bab 1 hingga Bab 5 sesuai kaidah penelitian bidangmu.</p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-indigoDeep-700/30 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigoDeep-900 text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Referensi Valid &amp; Sitasi Otomatis</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Cari jurnal relevan dan susun daftar pustaka <strong>APA, IEEE, atau Vancouver</strong> dalam hitungan detik tanpa takut fiktif.</p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-indigoDeep-700/30 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigoDeep-900 text-gold-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <i data-lucide="wand-2" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Parafrase Akademik Anti-Kaku</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Ubah kalimat yang mirip sumber asli menjadi bahasa ilmiah yang mengalir, enak dibaca dosen, dan aman plagiasi.</p>
+                    </div>
+
+                    <div class="reveal group p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:bg-white hover:border-indigoDeep-700/30 hover:shadow-soft transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-indigoDeep-900 text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
+                            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Simulasi Sidang &amp; Cek Kelayakan Bab</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Latihan jawab pertanyaan kritis ala penguji sebelum kamu menyerahkan draf ke Dosbing asli.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. CARA KERJA (3 LANGKAH SIMPEL) ==================== -->
+        <section class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigoDeep-800 bg-indigo-100/80 px-3 py-1 rounded-full">Gak Pake Ribet</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-4">
+                        Mulai Skripsi dalam 3 Langkah Simpel
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8 relative">
+                    <div class="hidden md:block absolute top-10 left-[16%] right-[16%] h-0.5 bg-gradient-to-r from-indigoDeep-900/20 via-emerald-500/50 to-gold-500/50"></div>
+
+                    <div class="reveal relative text-center px-4">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-navy-900 text-gold-400 text-xl sm:text-2xl font-extrabold flex items-center justify-center shadow-lg mb-4 relative z-10 border-4 border-slate-50">
+                            01
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Pilih Jurusan &amp; Masukkan Topik</h3>
+                        <p class="text-sm text-slate-600">Jawab beberapa pertanyaan singkat soal rencana penelitianmu agar formatnya pas.</p>
+                    </div>
+
+                    <div class="reveal relative text-center px-4">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-indigoDeep-900 text-emerald-400 text-xl sm:text-2xl font-extrabold flex items-center justify-center shadow-lg mb-4 relative z-10 border-4 border-slate-50">
+                            02
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Susun &amp; Verifikasi</h3>
+                        <p class="text-sm text-slate-600">Rancang kerangka per bab, cari jurnal valid, dan rapikan bahasa dengan parafrase AI.</p>
+                    </div>
+
+                    <div class="reveal relative text-center px-4">
+                        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-2xl bg-gold-600 text-white text-xl sm:text-2xl font-extrabold flex items-center justify-center shadow-gold mb-4 relative z-10 border-4 border-slate-50">
+                            03
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-2">Rapikan &amp; Siap Bimbingan</h3>
+                        <p class="text-sm text-slate-600">Ekspor hasil kerjamu, cek sitasi, dan maju bimbingan ke Dosbing dengan percaya diri.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. SOCIAL PROOF / TESTIMONI ==================== -->
+        <section class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Kata Mahasiswa</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-4">
+                        Sudah Membantu Ribuan Mahasiswa Cepat ACC
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Testimoni 1 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold-500 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed italic mb-6">
+                                "Awalnya takut pakai AI karena katanya suka ngarang jurnal. Pas coba Asisten Skripsi, ternyata sitasinya beneran ada dan gampang dicek DOI-nya. Bab 1–3 aku kelar dalam 2 minggu dan langsung ACC Sempro!"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                            <div class="w-10 h-10 rounded-full bg-indigoDeep-900 text-white font-bold flex items-center justify-center text-sm shrink-0">RN</div>
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">Rina</p>
+                                <p class="text-xs text-slate-500">Mahasiswa Ekonomi</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 2 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold-500 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed italic mb-6">
+                                "Fitur simulasi pertanyaan penguji di Asisten Skripsi ngebantu banget. Pas sidang kemarin, 3 dari 5 pertanyaan dosen beneran mirip sama yang udah aku latih di sini."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                            <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 font-bold flex items-center justify-center text-sm shrink-0">DM</div>
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">Dimas</p>
+                                <p class="text-xs text-slate-500">Mahasiswa Teknik Informatika</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimoni 3 -->
+                    <div class="reveal p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-1 text-gold-500 mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-sm text-slate-700 leading-relaxed italic mb-6">
+                                "Bisa nyicil revisi dari HP pas lagi nunggu dosen di kampus. Parafrase akademik Asisten Skripsi rapi banget, skor Turnitin aku turun dari 38% jadi 11% tanpa merusak makna medisnya."
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+                            <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shrink-0">SB</div>
+                            <div>
+                                <p class="text-sm font-bold text-navy-900">Salsabila</p>
+                                <p class="text-xs text-slate-500">Mahasiswa Kesehatan Masyarakat</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. PENAWARAN & PRICING ==================== -->
+        <section id="harga" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-200/70 scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-8 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-indigoDeep-800 bg-indigo-100/80 px-3 py-1 rounded-full">Ramah Kantong Mahasiswa</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-4">
+                        Pilih Paket Bimbingan Sesuai Kebutuhanmu
+                    </h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">Jauh lebih hemat daripada biaya jilid revisi berkali-kali atau nambah UKT satu semester.</p>
+                </div>
+
+                <!-- Toggle Interaktif Bulanan vs Season Pass -->
+                <div class="flex justify-center mb-10 reveal">
+                    <div class="inline-flex items-center p-1.5 rounded-2xl bg-white border border-slate-200 shadow-sm max-w-full">
+                        <button id="toggle-monthly" onclick="setBilling('monthly')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-navy-900">
+                            Bulanan
+                        </button>
+                        <button id="toggle-semester" onclick="setBilling('semester')" class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-indigoDeep-900 text-white shadow-sm flex items-center gap-1.5">
+                            <span>Season Pass (1 Semester)</span>
+                            <span class="px-2 py-0.5 rounded-md bg-gold-500 text-navy-950 text-[10px] font-extrabold uppercase">Hemat 40%</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Kartu Paket -->
+                <div class="grid lg:grid-cols-3 gap-6 items-stretch max-w-6xl mx-auto">
+
+                    <!-- Paket 1: Coba Dulu -->
+                    <div class="reveal rounded-2xl bg-white p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-navy-900">Coba Dulu</h3>
+                            <p class="text-xs text-slate-500 mt-1">Cocok untuk riset judul &amp; bikin kerangka Bab 1.</p>
+                            <div class="mt-5 mb-6">
+                                <span class="text-4xl font-extrabold text-navy-900">Rp 0</span>
+                                <span class="text-sm text-slate-500 font-medium">/ selamanya</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Ide judul &amp; rumusan masalah</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Kerangka otomatis Bab 1</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> 5 pencarian jurnal terverifikasi</li>
+                                <li class="flex items-center gap-2.5 text-slate-400"><i data-lucide="x" class="w-4 h-4 shrink-0"></i> Parafrase &amp; Simulasi Sidang</li>
+                            </ul>
+                        </div>
+                        <button onclick="openModal('Coba Dulu (Gratis)')" class="w-full py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-sm transition-all active:scale-95">
+                            Mulai Gratis Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Paket 2: Pejuang Sempro (Paling Populer) -->
+                    <div class="reveal relative rounded-2xl bg-gradient-to-b from-navy-900 to-indigoDeep-900 p-6 sm:p-7 border-2 border-gold-500 shadow-2xl text-white flex flex-col justify-between lg:-translate-y-2">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gold-500 text-navy-950 text-xs font-extrabold uppercase tracking-wider shadow-md whitespace-nowrap">
+                            Paling Populer
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-white">Pejuang Sempro</h3>
+                            <p class="text-xs text-slate-300 mt-1">Akses penuh dari Bab 1 sampai lulus sidang.</p>
+                            <div class="mt-5 mb-6">
+                                <span id="price-sempro" class="text-4xl font-extrabold text-gold-400">Rp 149rb</span>
+                                <span id="period-sempro" class="text-sm text-slate-300 font-medium">/ semester</span>
+                                <p id="note-sempro" class="text-xs text-emerald-400 font-semibold mt-1">Setara Rp 24.800/bulan (Hemat 40%)</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> <strong>Akses Penuh</strong> Kerangka Bab 1–5</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Pencarian Jurnal Valid Unlimited</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Sitasi Otomatis (APA, IEEE, Vancouver)</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Parafrase Akademik Anti-Plagiasi</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i> Simulasi Sidang &amp; Cek Kelayakan Bab</li>
+                            </ul>
+                        </div>
+                        <button onclick="openModal('Pejuang Sempro')" class="w-full py-3.5 px-4 rounded-xl bg-gold-600 hover:bg-gold-500 text-white font-bold text-sm shadow-gold transition-all active:scale-95">
+                            Ambil Akses Pejuang Sempro
+                        </button>
+                    </div>
+
+                    <!-- Paket 3: Patungan / Geng Skripsi -->
+                    <div class="reveal rounded-2xl bg-white p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-xl font-extrabold text-navy-900">Geng Skripsi</h3>
+                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigoDeep-800 text-[11px] font-bold shrink-0">3–5 Mahasiswa</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Patungan bareng teman seangkatan biar makin hemat.</p>
+                            <div class="mt-5 mb-6">
+                                <span id="price-geng" class="text-4xl font-extrabold text-navy-900">Rp 99rb</span>
+                                <span id="period-geng" class="text-sm text-slate-500 font-medium">/ orang / semester</span>
+                                <p id="note-geng" class="text-xs text-indigoDeep-700 font-semibold mt-1">Daftar bareng 3–5 mahasiswa</p>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-600 mb-8">
+                                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> <strong>Semua fitur</strong> paket Pejuang Sempro</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Akun pribadi terpisah per mahasiswa</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Prioritas support WhatsApp</li>
+                                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i> Bonus template slide Sempro &amp; Sidang</li>
+                            </ul>
+                        </div>
+                        <button onclick="openModal('Geng Skripsi (Patungan 3-5 Mahasiswa)')" class="w-full py-3.5 px-4 rounded-xl bg-navy-900 hover:bg-indigoDeep-900 text-white font-bold text-sm transition-all active:scale-95">
+                            Daftar Bareng Geng Skripsi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 10. FAQ ACCORDION ==================== -->
+        <section id="faq" class="py-16 sm:py-24 bg-white scroll-mt-16">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-600 bg-amber-50 px-3 py-1 rounded-full">Tanya Jawab</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-900 mt-4">
+                        Masih Ada Pertanyaan?
+                    </h2>
+                </div>
+
+                <div class="space-y-3 reveal">
+                    <!-- FAQ 1 -->
+                    <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-100/80 transition-colors gap-4">
+                            <span>Apakah ini termasuk joki skripsi?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Tidak. Asisten Skripsi adalah asisten belajar dan bimbingan yang membantu kamu berpikir terstruktur, mencari referensi jurnal, dan merapikan bahasa ilmiah. Kendali penuh dan pemahaman riset tetap ada di tanganmu.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-100/80 transition-colors gap-4">
+                            <span>Apakah referensinya valid dan anti-halusinasi?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Ya! Sistem Asisten Skripsi dilengkapi verifikasi akademik untuk meminimalkan halusinasi serta menampilkan nomor DOI dan detail jurnal asli agar kamu bisa melacak sumbernya langsung.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-100/80 transition-colors gap-4">
+                            <span>Bisa dipakai lewat HP?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Bisa banget. Tampilan Asisten Skripsi responsif, ringan, dan nyaman di layar HP. Kamu bisa nyicil cari jurnal atau revisi paragraf kapan saja, bahkan saat sedang menunggu di kampus.
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item rounded-2xl border border-slate-200 bg-slate-50/70 overflow-hidden">
+                        <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-left font-bold text-navy-900 text-sm sm:text-base hover:bg-slate-100/80 transition-colors gap-4">
+                            <span>Bagaimana cara pembayaran dan aktivasinya?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-300 shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-5 pb-5 text-sm text-slate-600 leading-relaxed">
+                            Kamu bisa mulai dengan Paket Coba Dulu secara gratis tanpa kartu kredit. Jika ingin upgrade ke Pejuang Sempro atau Geng Skripsi, pembayaran mendukung QRIS, e-Wallet (GoPay, OVO, DANA, ShopeePay), dan transfer bank dengan aktivasi instan.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 11. FINAL CTA ==================== -->
+        <section class="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="max-w-5xl mx-auto rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-indigoDeep-900 p-8 sm:p-12 lg:p-16 text-center text-white relative overflow-hidden shadow-2xl border border-slate-800 reveal">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-gold-500/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight max-w-3xl mx-auto relative z-10">
+                    Wisuda Tidak Akan Menunggu Kamu Siap. Mulai Langkah Pertamamu Hari Ini.
+                </h2>
+                <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-xl mx-auto relative z-10">
+                    Jangan biarkan skripsi jadi beban pikiran setiap malam. Mulai susun Bab 1-mu bersama Asisten Skripsi sekarang juga.
+                </p>
+                <div class="mt-8 relative z-10">
+                    <button onclick="openModal('Coba Dulu (Gratis)')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gold-600 hover:bg-gold-500 text-white font-bold text-sm sm:text-base shadow-gold hover:shadow-lg transition-all active:scale-95 inline-flex items-center justify-center gap-2">
+                        <span>Daftar &amp; Mulai Bimbingan Gratis</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 12. FOOTER (Extra bottom padding on mobile for Sticky CTA Bar) ==================== -->
+    <footer class="bg-navy-950 text-slate-400 pt-12 pb-28 md:pb-12 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-indigoDeep-800 flex items-center justify-center text-gold-400 font-extrabold text-sm">AS</div>
+                    <span class="text-base font-extrabold text-white">Asisten Skripsi</span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-5 sm:gap-6 text-xs sm:text-sm font-medium">
+                    <a href="#masalah" class="hover:text-white transition-colors">Masalah</a>
+                    <a href="#solusi" class="hover:text-white transition-colors">Solusi</a>
+                    <a href="#fitur" class="hover:text-white transition-colors">Fitur</a>
+                    <a href="#harga" class="hover:text-white transition-colors">Harga</a>
+                    <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+                </div>
+                <p class="text-xs text-slate-500 text-center">&copy; 2026 Asisten Skripsi AI. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== STICKY MOBILE CTA BAR (md:hidden) ==================== -->
+    <div id="sticky-mobile-cta" class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 pt-3 safe-pb shadow-[0_-10px_30px_rgba(15,23,42,0.1)] transform translate-y-full transition-transform duration-300">
+        <div class="flex items-center justify-between gap-3 max-w-md mx-auto">
+            <div class="min-w-0">
+                <p class="text-xs font-extrabold text-navy-900 truncate">Asisten Skripsi AI</p>
+                <p class="text-[11px] text-emerald-700 font-semibold truncate">Gratis coba Bab 1 sekarang</p>
+            </div>
+            <button onclick="openModal('Coba Dulu (Gratis)')" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold-600 hover:bg-gold-500 text-white font-bold text-xs shadow-gold active:scale-95 transition-all">
+                Mulai Gratis
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PENDAFTARAN INTERAKTIF ==================== -->
+    <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-200 animate-fade-in my-auto">
+            <!-- Tombol Tutup -->
+            <button onclick="closeModal()" aria-label="Tutup Modal" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-navy-900 hover:bg-slate-100 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Form State -->
+            <div id="modal-form-container">
+                <div class="mb-5">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold mb-2">Akses Instan</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900">Mulai di Asisten Skripsi</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Isi data singkat di bawah untuk langsung masuk ke ruang bimbingan AI.</p>
+                </div>
+
+                <form id="signup-form" onsubmit="handleSignup(event)" class="space-y-3.5">
+                    <div>
+                        <label for="input-nama" class="block text-xs font-bold text-navy-900 mb-1">Nama Lengkap</label>
+                        <input id="input-nama" type="text" required placeholder="Contoh: Rina Sari" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigoDeep-700/20 focus:border-indigoDeep-700">
+                    </div>
+
+                    <div>
+                        <label for="input-kontak" class="block text-xs font-bold text-navy-900 mb-1">Email atau Nomor WhatsApp</label>
+                        <input id="input-kontak" type="text" required placeholder="Contoh: rina@email.com / 0812xxxx" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigoDeep-700/20 focus:border-indigoDeep-700">
+                    </div>
+
+                    <div>
+                        <label for="input-jurusan" class="block text-xs font-bold text-navy-900 mb-1">Pilihan Fakultas / Jurusan</label>
+                        <select id="input-jurusan" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigoDeep-700/20 focus:border-indigoDeep-700 font-medium text-navy-900">
+                            <option value="Teknik & Informatika">Teknik &amp; Informatika</option>
+                            <option value="Ekonomi & Bisnis">Ekonomi &amp; Bisnis</option>
+                            <option value="Hukum">Hukum</option>
+                            <option value="Kesehatan">Kesehatan</option>
+                            <option value="Pendidikan">Pendidikan</option>
+                            <option value="Sosial & Humaniora Lainnya">Sosial &amp; Humaniora Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="input-paket" class="block text-xs font-bold text-navy-900 mb-1">Pilihan Paket</label>
+                        <select id="input-paket" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigoDeep-700/20 focus:border-indigoDeep-700 font-semibold text-navy-900">
+                            <option value="Coba Dulu (Gratis)">Coba Dulu (Gratis — Rp 0)</option>
+                            <option value="Pejuang Sempro">Pejuang Sempro (Paling Populer)</option>
+                            <option value="Geng Skripsi (Patungan 3-5 Mahasiswa)">Geng Skripsi (Patungan 3–5 Mahasiswa)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-gold-600 hover:bg-gold-500 text-white font-bold text-sm shadow-gold transition-all active:scale-95 mt-2">
+                        Aktifkan Akses Sekarang
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success State -->
+            <div id="modal-success-container" class="hidden text-center py-6">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-navy-900 mb-2">Yeay! Aksesmu Siap 🎉</h3>
+                <p id="success-message" class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Link masuk ruang bimbingan Asisten Skripsi telah dikirim. Selamat menyusun skripsi lebih cepat!
+                </p>
+                <button onclick="closeModal()" class="w-full py-3.5 px-4 rounded-xl bg-indigoDeep-900 hover:bg-indigoDeep-800 text-white font-bold text-sm transition-all">
+                    Tutup &amp; Kembali ke Halaman
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="app-toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700 flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 max-w-[90vw]">
+        <i data-lucide="info" class="w-4 h-4 text-gold-400 shrink-0"></i>
+        <span id="app-toast-text">Mode layar penuh diperbarui</span>
+    </div>
+
+    <!-- ==================== VANILLA JAVASCRIPT ==================== -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // 1. Full Screen API Toggle (dengan penanganan Promise & fallback aman untuk iframe)
+        let isPseudoFullscreen = false;
+        let toastTimeout = null;
+
+        function showToast(message) {
+            const toast = document.getElementById('app-toast');
+            const toastText = document.getElementById('app-toast-text');
+            if (!toast || !toastText) return;
+            toastText.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        function togglePseudoFullscreen() {
+            isPseudoFullscreen = !isPseudoFullscreen;
+            if (isPseudoFullscreen) {
+                showToast('Mode Fokus Layar Penuh aktif (Fullscreen bawaan dibatasi di mode preview)');
+            } else {
+                showToast('Keluar dari Mode Fokus Layar Penuh');
+            }
+            updateFullscreenUI();
+        }
+
+        async function toggleFullScreen() {
+            const canNativeFs = document.fullscreenEnabled && typeof document.documentElement.requestFullscreen === 'function';
+
+            if (!canNativeFs) {
+                togglePseudoFullscreen();
+                return;
+            }
+
+            try {
+                if (!document.fullscreenElement) {
+                    await document.documentElement.requestFullscreen();
+                } else if (typeof document.exitFullscreen === 'function') {
+                    await document.exitFullscreen();
+                }
+            } catch (err) {
+                // Tangani penolakan Promise (misal: Disallowed by permissions policy di dalam iframe)
+                togglePseudoFullscreen();
+            }
+        }
+
+        function updateFullscreenUI() {
+            const isFs = !!document.fullscreenElement || isPseudoFullscreen;
+            document.querySelectorAll('.fs-icon-enter').forEach(el => el.classList.toggle('hidden', isFs));
+            document.querySelectorAll('.fs-icon-exit').forEach(el => el.classList.toggle('hidden', !isFs));
+            document.querySelectorAll('.fs-label').forEach(el => {
+                el.textContent = isFs ? 'Keluar' : 'Full Screen';
+            });
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                isPseudoFullscreen = false;
+            }
+            updateFullscreenUI();
+        });
+
+        // 2. Full-Screen Mobile Drawer Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeDrawerBtn = document.getElementById('close-drawer-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const drawerLinks = document.querySelectorAll('.drawer-link');
+
+        function openDrawer() {
+            mobileDrawer.classList.remove('opacity-0', 'pointer-events-none', 'translate-x-full');
+            mobileDrawer.classList.add('opacity-100', 'pointer-events-auto', 'translate-x-0');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDrawer() {
+            mobileDrawer.classList.add('opacity-0', 'pointer-events-none', 'translate-x-full');
+            mobileDrawer.classList.remove('opacity-100', 'pointer-events-auto', 'translate-x-0');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openDrawer);
+        closeDrawerBtn.addEventListener('click', closeDrawer);
+        drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+        // 3. Sticky Mobile CTA Bar (Muncul setelah melewati Hero Section)
+        const stickyMobileCta = document.getElementById('sticky-mobile-cta');
+        const heroSection = document.getElementById('hero-section');
+
+        window.addEventListener('scroll', () => {
+            if (!heroSection || !stickyMobileCta) return;
+            const heroBottom = heroSection.getBoundingClientRect().bottom;
+            if (heroBottom < 80) {
+                stickyMobileCta.classList.remove('translate-y-full');
+            } else {
+                stickyMobileCta.classList.add('translate-y-full');
+            }
+        }, { passive: true });
+
+        // 4. Interactive Hero Demo Mockup (5 Fakultas & 3 Tab)
+        const majorOutlines = {
+            teknik: [
+                { bab: 'Bab 1', title: 'Pendahuluan & Perumusan Masalah Sistem', status: 'Siap' },
+                { bab: 'Bab 2', title: 'Tinjauan Pustaka & Arsitektur Teknologi', status: 'Siap' },
+                { bab: 'Bab 3', title: 'Metodologi Perancangan & Pengujian (SDLC)', status: 'Fokus' },
+                { bab: 'Bab 4', title: 'Implementasi, Evaluasi Performa & Analisis', status: 'Draf' },
+                { bab: 'Bab 5', title: 'Kesimpulan & Saran Pengembangan', status: 'Draf' }
+            ],
+            ekonomi: [
+                { bab: 'Bab 1', title: 'Latar Belakang Fenomena Bisnis & Gap Riset', status: 'Siap' },
+                { bab: 'Bab 2', title: 'Landasan Teori, Kerangka Pemikiran & Hipotesis', status: 'Siap' },
+                { bab: 'Bab 3', title: 'Metodologi Kuantitatif (Sampel & Regresi)', status: 'Fokus' },
+                { bab: 'Bab 4', title: 'Hasil Uji Statistik & Implikasi Manajerial', status: 'Draf' },
+                { bab: 'Bab 5', title: 'Kesimpulan & Rekomendasi Strategis', status: 'Draf' }
+            ],
+            hukum: [
+                { bab: 'Bab 1', title: 'Latar Belakang Yuridis & Rumusan Masalah', status: 'Siap' },
+                { bab: 'Bab 2', title: 'Tinjauan Asas, Norma & Peraturan UU', status: 'Siap' },
+                { bab: 'Bab 3', title: 'Metode Penelitian Hukum Normatif / Empiris', status: 'Fokus' },
+                { bab: 'Bab 4', title: 'Analisis Kasus & Pertimbangan Putusan', status: 'Draf' },
+                { bab: 'Bab 5', title: 'Penutup: Kesimpulan & Saran Legislasi', status: 'Draf' }
+            ],
+            kesehatan: [
+                { bab: 'Bab 1', title: 'Latar Belakang Epidemiologi & Tujuan Riset', status: 'Siap' },
+                { bab: 'Bab 2', title: 'Tinjauan Pustaka Klinis & Kerangka Konsep', status: 'Siap' },
+                { bab: 'Bab 3', title: 'Desain Studi (Cross-Sectional) & Uji Etik', status: 'Fokus' },
+                { bab: 'Bab 4', title: 'Hasil Analisis Univariat/Bivariat & Bahasan', status: 'Draf' },
+                { bab: 'Bab 5', title: 'Kesimpulan & Implikasi Kesehatan Masyarakat', status: 'Draf' }
+            ],
+            pendidikan: [
+                { bab: 'Bab 1', title: 'Latar Belakang Masalah Pembelajaran & Tujuan', status: 'Siap' },
+                { bab: 'Bab 2', title: 'Kajian Teori Pedagogik & Penelitian Relevan', status: 'Siap' },
+                { bab: 'Bab 3', title: 'Metode PTK / R&D (Model ADDIE / Borg & Gall)', status: 'Fokus' },
+                { bab: 'Bab 4', title: 'Hasil Uji Validitas, Kepraktisan & Efektivitas', status: 'Draf' },
+                { bab: 'Bab 5', title: 'Kesimpulan & Implikasi Pendidikan', status: 'Draf' }
+            ]
+        };
+
+        function setMajor(majorKey) {
+            document.querySelectorAll('.major-btn').forEach(btn => {
+                btn.classList.remove('bg-indigoDeep-900', 'text-white', 'font-bold');
+                btn.classList.add('bg-slate-100', 'text-slate-600', 'font-semibold');
+            });
+            const activeBtn = document.getElementById(`major-${majorKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600', 'font-semibold');
+                activeBtn.classList.add('bg-indigoDeep-900', 'text-white', 'font-bold');
+            }
+
+            const container = document.getElementById('major-outline-box');
+            const items = majorOutlines[majorKey] || majorOutlines.teknik;
+            container.innerHTML = items.map(item => {
+                const badgeClass = item.status === 'Siap'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : item.status === 'Fokus'
+                        ? 'bg-amber-50 text-gold-600 border-amber-200'
+                        : 'bg-slate-100 text-slate-500 border-slate-200';
+                return `
+                    <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="shrink-0 px-2 py-0.5 rounded-md bg-indigo-100 text-indigoDeep-900 text-[10px] sm:text-[11px] font-extrabold">${item.bab}</span>
+                            <span class="text-xs font-semibold text-navy-900 truncate">${item.title}</span>
+                        </div>
+                        <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold border ${badgeClass}">${item.status}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function switchDemoTab(tabName) {
+            document.querySelectorAll('.demo-tab-content').forEach(el => el.classList.add('hidden'));
+            const targetContent = document.getElementById(`demo-content-${tabName}`);
+            if (targetContent) targetContent.classList.remove('hidden');
+
+            document.querySelectorAll('.demo-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigoDeep-800', 'text-white', 'font-bold', 'shadow-sm');
+                btn.classList.add('text-slate-400', 'font-semibold');
+            });
+
+            const activeTab = document.getElementById(`tab-btn-${tabName}`);
+            if (activeTab) {
+                activeTab.classList.remove('text-slate-400', 'font-semibold');
+                activeTab.classList.add('bg-indigoDeep-800', 'text-white', 'font-bold', 'shadow-sm');
+            }
+        }
+
+        // Render default outline
+        setMajor('teknik');
+
+        // 5. Pricing Toggle (Bulanan vs Season Pass)
+        function setBilling(mode) {
+            const btnMonthly = document.getElementById('toggle-monthly');
+            const btnSemester = document.getElementById('toggle-semester');
+
+            const priceSempro = document.getElementById('price-sempro');
+            const periodSempro = document.getElementById('period-sempro');
+            const noteSempro = document.getElementById('note-sempro');
+
+            const priceGeng = document.getElementById('price-geng');
+            const periodGeng = document.getElementById('period-geng');
+            const noteGeng = document.getElementById('note-geng');
+
+            if (mode === 'monthly') {
+                btnMonthly.classList.add('bg-indigoDeep-900', 'text-white', 'shadow-sm');
+                btnMonthly.classList.remove('text-slate-600');
+                btnSemester.classList.remove('bg-indigoDeep-900', 'text-white', 'shadow-sm');
+                btnSemester.classList.add('text-slate-600');
+
+                priceSempro.textContent = 'Rp 45rb';
+                periodSempro.textContent = '/ bulan';
+                noteSempro.textContent = 'Fleksibel, bisa berhenti kapan saja';
+
+                priceGeng.textContent = 'Rp 29rb';
+                periodGeng.textContent = '/ orang / bulan';
+                noteGeng.textContent = 'Daftar bareng 3–5 mahasiswa';
+            } else {
+                btnSemester.classList.add('bg-indigoDeep-900', 'text-white', 'shadow-sm');
+                btnSemester.classList.remove('text-slate-600');
+                btnMonthly.classList.remove('bg-indigoDeep-900', 'text-white', 'shadow-sm');
+                btnMonthly.classList.add('text-slate-600');
+
+                priceSempro.textContent = 'Rp 149rb';
+                periodSempro.textContent = '/ semester';
+                noteSempro.textContent = 'Setara Rp 24.800/bulan (Hemat 40%)';
+
+                priceGeng.textContent = 'Rp 99rb';
+                periodGeng.textContent = '/ orang / semester';
+                noteGeng.textContent = 'Daftar bareng 3–5 mahasiswa';
+            }
+        }
+
+        // 6. FAQ Accordion
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+            const isOpen = !content.classList.contains('hidden');
+
+            document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.faq-icon').forEach(el => el.classList.remove('rotate-180'));
+
+            if (!isOpen) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        // 7. Modal Pendaftaran Interaktif
+        const modal = document.getElementById('signup-modal');
+        const formContainer = document.getElementById('modal-form-container');
+        const successContainer = document.getElementById('modal-success-container');
+        const selectPaket = document.getElementById('input-paket');
+
+        function openModal(selectedPlan) {
+            if (selectedPlan) {
+                selectPaket.value = selectedPlan;
+            }
+            formContainer.classList.remove('hidden');
+            successContainer.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            document.getElementById('signup-form').reset();
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!modal.classList.contains('hidden')) closeModal();
+                if (!mobileDrawer.classList.contains('pointer-events-none')) closeDrawer();
+                if (isPseudoFullscreen) togglePseudoFullscreen();
+            }
+        });
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const nama = document.getElementById('input-nama').value.trim();
+            const jurusan = document.getElementById('input-jurusan').value;
+            const paket = selectPaket.value;
+
+            document.getElementById('success-message').innerHTML =
+                `Halo <strong>${nama}</strong> (${jurusan})! Pendaftaran paket <strong>${paket}</strong> di <strong>Asisten Skripsi</strong> berhasil. Link ruang bimbingan AI telah dikirim ke kontakmu.`;
+
+            formContainer.classList.add('hidden');
+            successContainer.classList.remove('hidden');
+        }
+
+        // 8. Scroll Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

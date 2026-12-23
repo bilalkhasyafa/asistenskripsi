@@ -1,0 +1,46 @@
+name: Build Windows EXE Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      license_server_url:
+        description: "URL Server Lisensi Cloud (contoh: https://asistenskripsi.com)"
+        required: true
+        default: "https://asistenskripsi.com"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install root dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build isolated frontend for EXE
+        env:
+          VITE_LICENSE_SERVER_URL: ${{ github.event.inputs.license_server_url }}
+        run: npm run build:exe:web
+
+      - name: Install Electron packager dependencies
+        working-directory: electron
+        run: npm install --no-audit --no-fund
+
+      - name: Build Windows NSIS Setup & Portable EXE
+        working-directory: electron
+        run: npm run build:win
+
+      - name: Upload EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Asisten-Skripsi-Windows-EXE
+          path: |
+            electron/release/*.exe
+            electron/release/*.blockmap
+          if-no-files-found: error

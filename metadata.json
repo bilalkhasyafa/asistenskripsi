@@ -1,0 +1,6 @@
+{
+  "name": "Asisten Dosen - Platform Skripsi AI Baku & Terstruktur",
+  "description": "Platform pembuatan skripsi berbasis AI dengan standar baku akademik Indonesia BAB I-V, perumusan judul cerdas, editor terstruktur, dan ekspor DOCX/PDF siap sidang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

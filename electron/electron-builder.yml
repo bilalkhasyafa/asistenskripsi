@@ -1,0 +1,49 @@
+appId: com.asistenskripsi.desktop
+productName: Asisten Skripsi
+copyright: Copyright © 2026 Asisten Skripsi
+
+directories:
+  output: release
+  buildResources: .
+
+files:
+  - main.cjs
+  - preload.cjs
+  - icon.png
+  - icon.ico
+  - app/**/*
+  - "!app/**/*.map"
+  - "!app/**/.env*"
+  - "!app/assets/aistudio/**"
+  - "!**/*.ts"
+  - "!**/server/**"
+  - "!**/data/**"
+  - "!**/scripts/**"
+  - "!release/**"
+
+asar: true
+
+win:
+  icon: icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-Setup-${version}.${ext}"
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Asisten Skripsi
+  installerIcon: icon.ico
+  uninstallerIcon: icon.ico
+  installerHeaderIcon: icon.ico
+
+portable:
+  artifactName: "${productName}-Portable-${version}.exe"

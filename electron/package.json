@@ -1,0 +1,21 @@
+{
+  "name": "asisten-skripsi-desktop",
+  "productName": "Asisten Skripsi",
+  "version": "1.0.0",
+  "description": "Aplikasi Desktop Asisten Skripsi — Penyusunan Skripsi Baku BAB I–V Indonesia",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win --x64 --config electron-builder.yml",
+    "build:win:portable": "electron-builder --win portable --x64 --config electron-builder.yml",
+    "build:win:nsis": "electron-builder --win nsis --x64 --config electron-builder.yml"
+  },
+  "dependencies": {
+    "node-machine-id": "^1.1.12"
+  },
+  "devDependencies": {
+    "electron": "^35.2.1",
+    "electron-builder": "^26.0.12"
+  }
+}

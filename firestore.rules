@@ -1,0 +1,536 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================
+    // Global Security Primitives (Zero DB Reads in List/Helpers)
+    // =========================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'sungfisio@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // =========================================================
+    // Entity Validation Blueprints (Synced with firebase-blueprint.json)
+    // =========================================================
+    function isValidBoundDeviceIds(listVal) {
+      return listVal is list
+        && listVal.size() <= 10
+        && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() >= 4 && listVal[0].size() <= 128));
+    }
+
+    function isValidLicenseRecord(data, licenseId) {
+      return data.keys().hasAll([
+          'licenseKey',
+          'ownerName',
+          'ownerEmail',
+          'tier',
+          'maxDevices',
+          'boundDeviceIds',
+          'revoked',
+          'provider',
+          'adminUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'licenseKey',
+          'ownerName',
+          'ownerEmail',
+          'ownerPhone',
+          'tier',
+          'maxDevices',
+          'maxProjects',
+          'allowExport',
+          'boundDeviceIds',
+          'revoked',
+          'revokedReason',
+          'notes',
+          'provider',
+          'externalOrderId',
+          'expiresAt',
+          'adminUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.licenseKey is string
+        && data.licenseKey.size() >= 8
+        && data.licenseKey.size() <= 64
+        && data.licenseKey.matches('^[A-Z0-9-]+$')
+        && data.licenseKey == licenseId
+        && data.ownerName is string
+        && data.ownerName.size() >= 1
+        && data.ownerName.size() <= 120
+        && data.ownerEmail is string
+        && data.ownerEmail.size() >= 3
+        && data.ownerEmail.size() <= 160
+        && (!('ownerPhone' in data) || (data.ownerPhone is string && data.ownerPhone.size() <= 32))
+        && data.tier in ['trial', 'reguler', 'vip', 'personal', 'duo', 'campus']
+        && data.maxDevices is int
+        && data.maxDevices >= 1
+        && data.maxDevices <= 1000
+        && (!('maxProjects' in data) || (data.maxProjects is int && data.maxProjects >= 1 && data.maxProjects <= 50))
+        && (!('allowExport' in data) || data.allowExport is bool)
+        && isValidBoundDeviceIds(data.boundDeviceIds)
+        && data.boundDeviceIds.size() <= data.maxDevices
+        && data.revoked is bool
+        && (!('revokedReason' in data) || (data.revokedReason is string && data.revokedReason.size() <= 300))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.provider in ['manual', 'mayar', 'lynk', 'scalev']
+        && (!('externalOrderId' in data) || (data.externalOrderId is string && data.externalOrderId.size() <= 128))
+        && (!('expiresAt' in data) || (data.expiresAt is string && data.expiresAt.size() <= 64))
+        && data.adminUid is string
+        && data.adminUid.size() >= 1
+        && data.adminUid.size() <= 128
+        && data.adminUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTerminalLog(data) {
+      return data.keys().hasAll([
+          'command',
+          'action',
+          'summary',
+          'adminUid',
+          'adminEmail',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'command',
+          'action',
+          'targetKey',
+          'summary',
+          'adminUid',
+          'adminEmail',
+          'createdAt'
+        ])
+        && data.command is string
+        && data.command.size() >= 1
+        && data.command.size() <= 300
+        && data.action in ['generate', 'revoke', 'unrevoke', 'reset-devices', 'sync', 'list']
+        && (!('targetKey' in data) || (data.targetKey is string && data.targetKey.size() <= 64))
+        && data.summary is string
+        && data.summary.size() >= 1
+        && data.summary.size() <= 500
+        && data.adminUid is string
+        && data.adminUid == request.auth.uid
+        && data.adminUid.size() >= 1
+        && data.adminUid.size() <= 128
+        && data.adminUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.adminEmail is string
+        && data.adminEmail == request.auth.token.email
+        && data.adminEmail.size() >= 3
+        && data.adminEmail.size() <= 160
+        && data.createdAt == request.time;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'activeSessionId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'activeSessionId',
+          'lastDeviceLabel',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.email is string
+        && data.email == request.auth.token.email
+        && data.email.size() >= 3
+        && data.email.size() <= 160
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 120
+        && data.activeSessionId is string
+        && data.activeSessionId.size() >= 8
+        && data.activeSessionId.size() <= 128
+        && data.activeSessionId.matches('^[a-zA-Z0-9_\\-]+$')
+        && (!('lastDeviceLabel' in data) || (data.lastDeviceLabel is string && data.lastDeviceLabel.size() <= 120))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKeywordList(listVal) {
+      return listVal is list
+        && listVal.size() <= 20
+        && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 100));
+    }
+
+    function isValidReferenceList(listVal) {
+      return listVal is list
+        && listVal.size() <= 200
+        && (listVal.size() == 0 || listVal[0] is map);
+    }
+
+    function isValidThesisProject(data, userId, projectId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerUid',
+          'title',
+          'studentName',
+          'studentId',
+          'university',
+          'faculty',
+          'department',
+          'degree',
+          'methodology',
+          'academicYear',
+          'citationStyle',
+          'chapters',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id',
+          'ownerUid',
+          'title',
+          'studentName',
+          'studentId',
+          'university',
+          'faculty',
+          'department',
+          'degree',
+          'methodology',
+          'academicYear',
+          'advisor1',
+          'advisor2',
+          'targetGraduationDate',
+          'citationStyle',
+          'chapters',
+          'references',
+          'abstractId',
+          'abstractEn',
+          'keywordsId',
+          'keywordsEn',
+          'lastActiveChapterId',
+          'clientUpdatedAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.id is string
+        && data.id == projectId
+        && isValidId(data.id)
+        && data.ownerUid is string
+        && data.ownerUid == userId
+        && data.ownerUid == request.auth.uid
+        && isValidId(data.ownerUid)
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 400
+        && data.studentName is string
+        && data.studentName.size() <= 160
+        && data.studentId is string
+        && data.studentId.size() <= 64
+        && data.university is string
+        && data.university.size() <= 200
+        && data.faculty is string
+        && data.faculty.size() <= 200
+        && data.department is string
+        && data.department.size() <= 200
+        && data.degree is string
+        && data.degree.size() <= 64
+        && data.methodology is string
+        && data.methodology.size() <= 160
+        && data.academicYear is string
+        && data.academicYear.size() <= 32
+        && data.citationStyle is string
+        && data.citationStyle.size() <= 64
+        && (!('advisor1' in data) || (data.advisor1 is string && data.advisor1.size() <= 160))
+        && (!('advisor2' in data) || (data.advisor2 is string && data.advisor2.size() <= 160))
+        && (!('targetGraduationDate' in data) || (data.targetGraduationDate is string && data.targetGraduationDate.size() <= 64))
+        && (!('abstractId' in data) || (data.abstractId is string && data.abstractId.size() <= 10000))
+        && (!('abstractEn' in data) || (data.abstractEn is string && data.abstractEn.size() <= 10000))
+        && (!('lastActiveChapterId' in data) || (data.lastActiveChapterId is string && data.lastActiveChapterId.size() <= 32))
+        && (!('clientUpdatedAt' in data) || (data.clientUpdatedAt is string && data.clientUpdatedAt.size() <= 64))
+        && data.chapters is map
+        && data.chapters.keys().size() >= 1
+        && data.chapters.keys().size() <= 12
+        && (!('references' in data) || isValidReferenceList(data.references))
+        && (!('keywordsId' in data) || isValidKeywordList(data.keywordsId))
+        && (!('keywordsEn' in data) || isValidKeywordList(data.keywordsEn))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCustomerOrder(data, orderId) {
+      return data.keys().hasAll([
+          'orderId',
+          'customerName',
+          'customerEmail',
+          'customerPhone',
+          'planTier',
+          'planName',
+          'amount',
+          'status',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId',
+          'customerName',
+          'customerEmail',
+          'customerPhone',
+          'faculty',
+          'planTier',
+          'planName',
+          'amount',
+          'notes',
+          'buyerUid',
+          'status',
+          'issuedLicenseKey',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.orderId is string
+        && data.orderId.size() >= 8
+        && data.orderId.size() <= 64
+        && data.orderId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.orderId == orderId
+        && data.customerName is string
+        && data.customerName.size() >= 2
+        && data.customerName.size() <= 120
+        && data.customerEmail is string
+        && data.customerEmail.size() >= 5
+        && data.customerEmail.size() <= 160
+        && data.customerEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && data.customerPhone is string
+        && data.customerPhone.size() >= 8
+        && data.customerPhone.size() <= 32
+        && (!('faculty' in data) || (data.faculty is string && data.faculty.size() <= 120))
+        && data.planTier in ['reguler', 'vip']
+        && data.planName is string
+        && data.planName.size() >= 3
+        && data.planName.size() <= 64
+        && data.amount is int
+        && ((data.planTier == 'reguler' && data.amount == 99000) || (data.planTier == 'vip' && data.amount == 199000))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && (!('buyerUid' in data) || (data.buyerUid is string && data.buyerUid.size() >= 1 && data.buyerUid.size() <= 128 && data.buyerUid.matches('^[a-zA-Z0-9_\\-]+$')))
+        && data.status in ['pending', 'license_issued', 'cancelled']
+        && (!('issuedLicenseKey' in data) || (data.issuedLicenseKey is string && data.issuedLicenseKey.size() >= 8 && data.issuedLicenseKey.size() <= 64 && data.issuedLicenseKey.matches('^[A-Z0-9-]+$')))
+        && data.source == 'landing_page'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // =========================================================
+    // Collection Rules
+    // =========================================================
+    match /licenses/{licenseId} {
+      // PII Protection & Query Enforcer (no get()/exists() in list)
+      allow get: if isValidId(licenseId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().ownerEmail == request.auth.token.email)
+      );
+
+      allow list: if isAdmin() || (
+        isVerifiedUser() && resource.data.ownerEmail == request.auth.token.email
+      );
+
+      allow create: if isAdmin()
+        && isValidId(licenseId)
+        && isValidLicenseRecord(incoming(), licenseId)
+        && incoming().adminUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(licenseId)
+        && isValidLicenseRecord(incoming(), licenseId)
+        && incoming().licenseKey == existing().licenseKey
+        && incoming().adminUid == existing().adminUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Revoke / Unrevoke license
+          incoming().diff(existing()).affectedKeys().hasOnly(['revoked', 'revokedReason', 'updatedAt']) ||
+          // Action 2: Reset or update bound device slots
+          incoming().diff(existing()).affectedKeys().hasOnly(['boundDeviceIds', 'updatedAt']) ||
+          // Action 3: Update buyer metadata / notes / expiry / plan quotas
+          incoming().diff(existing()).affectedKeys().hasOnly(['ownerName', 'ownerEmail', 'ownerPhone', 'notes', 'expiresAt', 'maxProjects', 'allowExport', 'updatedAt'])
+        );
+
+      allow delete: if isAdmin() && isValidId(licenseId);
+    }
+
+    match /terminalLogs/{logId} {
+      allow get: if isAdmin() && isValidId(logId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(logId)
+        && isValidTerminalLog(incoming());
+      // Audit logs are strictly append-only
+      allow update, delete: if false;
+    }
+
+    match /orders/{orderId} {
+      // PII Isolation: Only verified Admin can inspect, list, update, or delete customer orders
+      allow get: if isValidId(orderId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Public landing page order intake: strict schema, pending-only status, no issuedLicenseKey, server timestamps
+      allow create: if isValidId(orderId)
+        && isValidCustomerOrder(incoming(), orderId)
+        && incoming().status == 'pending'
+        && !('issuedLicenseKey' in incoming())
+        && (!('buyerUid' in incoming()) || (isSignedIn() && incoming().buyerUid == request.auth.uid))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Action-based Admin fulfillment & cancellation
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidCustomerOrder(incoming(), orderId)
+        && incoming().orderId == existing().orderId
+        && incoming().customerEmail == existing().customerEmail
+        && incoming().planTier == existing().planTier
+        && incoming().amount == existing().amount
+        && incoming().source == existing().source
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Issue license and mark fulfilled
+          (incoming().status == 'license_issued' && 'issuedLicenseKey' in incoming() && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'issuedLicenseKey', 'updatedAt'])) ||
+          // Action 2: Update order status or internal notes
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])
+        );
+
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /users/{userId} {
+      // PII Isolation: user profile & session nonce readable only by owner or admin; list blocked for non-admin
+      allow get: if isValidId(userId) && (
+        isAdmin() ||
+        (isVerifiedUser() && userId == request.auth.uid)
+      );
+      allow list: if isAdmin();
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && userId == request.auth.uid
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'activeSessionId',
+          'lastDeviceLabel',
+          'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(userId);
+
+      // Cloud-synced thesis manuscripts (Master Gate + Strict Ownership + Query Enforcer)
+      match /projects/{projectId} {
+        allow get: if isValidId(userId)
+          && isValidId(projectId)
+          && (
+            isAdmin() ||
+            (isVerifiedUser() && userId == request.auth.uid && existing().ownerUid == request.auth.uid)
+          );
+
+        allow list: if isAdmin() || (
+          isVerifiedUser() && userId == request.auth.uid && resource.data.ownerUid == request.auth.uid
+        );
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(projectId)
+          && userId == request.auth.uid
+          && isValidThesisProject(incoming(), userId, projectId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidId(projectId)
+          && userId == request.auth.uid
+          && isValidThesisProject(incoming(), userId, projectId)
+          && incoming().id == existing().id
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title',
+            'studentName',
+            'studentId',
+            'university',
+            'faculty',
+            'department',
+            'degree',
+            'methodology',
+            'academicYear',
+            'advisor1',
+            'advisor2',
+            'targetGraduationDate',
+            'citationStyle',
+            'chapters',
+            'references',
+            'abstractId',
+            'abstractEn',
+            'keywordsId',
+            'keywordsEn',
+            'lastActiveChapterId',
+            'clientUpdatedAt',
+            'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId)
+          && isValidId(projectId)
+          && (
+            isAdmin() ||
+            (isVerifiedUser() && userId == request.auth.uid && existing().ownerUid == request.auth.uid)
+          );
+      }
+    }
+  }
+}
